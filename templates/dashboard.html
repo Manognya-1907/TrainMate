@@ -1,0 +1,104 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - TrainMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">TrainMate</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+
+    </nav>
+
+    <!-- Dashboard -->
+    <section class="dashboard">
+
+        <div class="dashboard-header">
+            <h1>Welcome to TrainMate!</h1>
+
+            <p>
+                Connect with passengers and find a possible
+                seat exchange before your journey.
+            </p>
+        </div>
+
+        <!-- Dashboard Options -->
+        <div class="dashboard-cards">
+
+            <!-- Add Journey -->
+            <div class="dashboard-card">
+
+                <h2>Add Journey</h2>
+
+                <p>
+                    Enter your train, date, coach and seat details.
+                </p>
+
+                <a href="{{ url_for('journey') }}" class="btn">
+                    Add Journey
+                </a>
+
+            </div>
+
+            <!-- Find Passengers -->
+            <div class="dashboard-card">
+
+                <h2>Find Passengers</h2>
+
+                <p>
+                    Find passengers travelling on the same
+                    train and coach.
+                </p>
+
+                <a href="{{ url_for('passengers') }}" class="btn">
+                    Find Passengers
+                </a>
+
+            </div>
+
+            <!-- My Requests -->
+            <div class="dashboard-card">
+
+                <h2>My Requests</h2>
+
+                <p>
+                    View the seat exchange requests you
+                    have sent or received.
+                </p>
+
+                <a href="{{ url_for('requests') }}" class="btn">
+                    View Requests
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 TrainMate. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>
+```
