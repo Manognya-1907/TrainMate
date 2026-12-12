@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Journey - TrainMate</title>
+
+    <!-- TrainMate Common CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            TrainMate
+        </div>
+
+        <div class="nav-links">
+
+            <a href="{{ url_for('dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('passengers') }}">
+                Find Passengers
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- ================= JOURNEY FORM ================= -->
+
+    <div class="form-container">
+
+        <h2>Add Your Journey</h2>
+
+        <p class="form-description">
+            Enter your train and seat details
+        </p>
+
+
+        <form method="POST" action="{{ url_for('journey') }}">
+
+
+            <!-- Train Number -->
+
+            <div class="form-group">
+
+                <label for="train_number">
+                    Train Number
+                </label>
+
+                <input
+                    type="text"
+                    id="train_number"
+                    name="train_number"
+                    placeholder="Enter train number"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Train Name -->
+
+            <div class="form-group">
+
+                <label for="train_name">
+                    Train Name
+                </label>
+
+                <input
+                    type="text"
+                    id="train_name"
+                    name="train_name"
+                    placeholder="Enter train name"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Source -->
+
+            <div class="form-group">
+
+                <label for="source">
+                    Source
+                </label>
+
+                <input
+                    type="text"
+                    id="source"
+                    name="source"
+                    placeholder="Enter source station"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Destination -->
+
+            <div class="form-group">
+
+                <label for="destination">
+                    Destination
+                </label>
+
+                <input
+                    type="text"
+                    id="destination"
+                    name="destination"
+                    placeholder="Enter destination station"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Journey Date -->
+
+            <div class="form-group">
+
+                <label for="journey_date">
+                    Journey Date
+                </label>
+
+                <input
+                    type="date"
+                    id="journey_date"
+                    name="journey_date"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Coach -->
+
+            <div class="form-group">
+
+                <label for="coach">
+                    Coach
+                </label>
+
+                <input
+                    type="text"
+                    id="coach"
+                    name="coach"
+                    placeholder="Example: S5"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Seat Number -->
+
+            <div class="form-group">
+
+                <label for="seat_number">
+                    Seat Number
+                </label>
+
+                <input
+                    type="number"
+                    id="seat_number"
+                    name="seat_number"
+                    placeholder="Example: 21"
+                    required
+                >
+
+            </div>
+
+
+            <!-- Berth -->
+
+            <div class="form-group">
+
+                <label for="berth">
+                    Berth
+                </label>
+
+                <select
+                    id="berth"
+                    name="berth"
+                    required
+                >
+
+                    <option value="">
+                        Select Berth
+                    </option>
+
+                    <option value="Lower">
+                        Lower
+                    </option>
+
+                    <option value="Middle">
+                        Middle
+                    </option>
+
+                    <option value="Upper">
+                        Upper
+                    </option>
+
+                    <option value="Side Lower">
+                        Side Lower
+                    </option>
+
+                    <option value="Side Upper">
+                        Side Upper
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Save Button -->
+
+            <button
+                type="submit"
+                class="btn form-button"
+            >
+                Save Journey
+            </button>
+
+
+        </form>
+
+
+        <!-- Back to Dashboard -->
+
+        <div class="form-link">
+
+            <a href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+
+</body>
+
+</html>

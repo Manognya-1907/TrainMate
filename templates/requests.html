@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Requests - TrainMate</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TrainMate</div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('journey') }}">Add Journey</a>
+            <a href="{{ url_for('passengers') }}">Find Passengers</a>
+            <a href="{{ url_for('requests') }}">My Requests</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="passengers-section">
+
+        <div class="passengers-header">
+            <h1>My Exchange Requests</h1>
+            <p>View requests you have sent and received.</p>
+        </div>
+
+        <!-- Received Requests -->
+        <h2 class="nearby-title">Received Requests</h2>
+
+        <div class="passenger-list">
+
+            {% if received_requests %}
+
+                {% for req in received_requests %}
+
+                    <div class="passenger-card">
+
+                        <h3>{{ req.sender_name }}</h3>
+
+                        <p>
+                            <strong>Request ID:</strong>
+                            {{ req.request_id }}
+                        </p>
+
+                        <p>
+                            <strong>Their Seat:</strong>
+                            {{ req.sender_seat }}
+                        </p>
+
+                        <p>
+                            <strong>Your Seat:</strong>
+                            {{ req.receiver_seat }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ req.status }}
+                        </p>
+
+                        {% if req.status == 'PENDING' %}
+
+                            <form method="POST"
+                                  action="{{ url_for('respond_request',
+                                      request_id=req.request_id,
+                                      action='accept') }}">
+
+                                <button type="submit" class="btn">
+                                    Accept Request
+                                </button>
+
+                            </form>
+
+                            <br>
+
+                            <form method="POST"
+                                  action="{{ url_for('respond_request',
+                                      request_id=req.request_id,
+                                      action='reject') }}">
+
+                                <button type="submit" class="btn">
+                                    Reject Request
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="journey-summary">
+                    <h3>No Received Requests</h3>
+                    <p>You have not received any exchange requests yet.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- Sent Requests -->
+        <h2 class="nearby-title">Sent Requests</h2>
+
+        <div class="passenger-list">
+
+            {% if sent_requests %}
+
+                {% for req in sent_requests %}
+
+                    <div class="passenger-card">
+
+                        <h3>{{ req.receiver_name }}</h3>
+
+                        <p>
+                            <strong>Request ID:</strong>
+                            {{ req.request_id }}
+                        </p>
+
+                        <p>
+                            <strong>Your Seat:</strong>
+                            {{ req.sender_seat }}
+                        </p>
+
+                        <p>
+                            <strong>Their Seat:</strong>
+                            {{ req.receiver_seat }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ req.status }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="journey-summary">
+                    <h3>No Sent Requests</h3>
+                    <p>You have not sent any exchange requests yet.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="form-link">
+            <a href="{{ url_for('passengers') }}">Back to Find Passengers</a>
+            <br><br>
+            <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 TrainMate. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
+```
